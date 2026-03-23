@@ -35,10 +35,6 @@ export const deleteProductService = async (id) => {
 // Search product by title
 export const searchProductService = async (query) => {
   return await Product.find({
-    title: { $regex: query, $options: "i" }
+    name: { $regex: query, $options: "i" }
   }).limit(20);
 };
-
-// Optional: if you have an API call for frontend
-export const searchProducts = (query) =>
-  api.get(`/products/search?q=${query}`);

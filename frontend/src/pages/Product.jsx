@@ -2,12 +2,16 @@ import { useEffect, useState, useCallback } from "react";
 import { getProducts, deleteProduct } from "../services/productService";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/NavBar";
+import { getUserRole } from "../services/authService";
 
 function ProductList() {
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
   const limit = 8;
   const navigate = useNavigate();
+
+  // Lấy role của user hiện tại
+  const userRole = getUserRole(); // 'admin' hoặc 'user'
 
   const fetchProducts = useCallback(async () => {
     try {
@@ -44,13 +48,16 @@ function ProductList() {
 
   return (
     <div className="container mt-4">
-
       <Navbar />
 
       {/* Header */}
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h2 className="text-primary">🛒 Products</h2>
-        <Link to="/add" className="btn btn-primary">+ Add Product</Link>
+
+        {/* Chỉ admin mới thấy nút Add */}
+        {userRole === "admin" && (
+          <Link to="/add" className="btn btn-primary">+ Add Product</Link>
+        )}
       </div>
 
       {/* Product Grid */}
@@ -73,22 +80,24 @@ function ProductList() {
                 <p className="text-success font-weight-bold">${product.price}</p>
                 <p className="text-secondary">Stock: {product.stock}</p>
 
-                <div className="d-flex justify-content-between mt-2">
-                  <Link
-                    to={`/edit/${product._id}`}
-                    className="btn btn-warning btn-sm"
-                  >
-                    Edit
-                  </Link>
+                {/* Chỉ admin mới thấy Edit/Delete */}
+                {userRole === "admin" && (
+                  <div className="d-flex justify-content-between mt-2">
+                    <Link
+                      to={`/edit/${product._id}`}
+                      className="btn btn-warning btn-sm"
+                    >
+                      Edit
+                    </Link>
 
-                  <button
-                    className="btn btn-danger btn-sm"
-                    onClick={() => handleDelete(product._id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-
+                    <button
+                      className="btn btn-danger btn-sm"
+                      onClick={() => handleDelete(product._id)}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -113,7 +122,6 @@ function ProductList() {
           </li>
         </ul>
       </nav>
-
     </div>
   );
 }

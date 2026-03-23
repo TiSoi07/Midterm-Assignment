@@ -53,10 +53,15 @@ export const deleteProductController = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   } };
 // Search product by title
-export const searchProductController = async (req, res) => {
-  try { 
-    const products = await searchProductService(req.query.q);
-    res.json(products);
-  } catch (err) {
+export const searchProductsController = async (req, res) => {
+  try {
+    const query = req.query.q;
+    if (!query) {
+      return res.status(400).json({ message: "Query is required" });
+    }           
+    const results = await searchProductService(query);
+    res.json(results);
+  } catch (error) {
     res.status(500).json({ message: "Server error" });
-  } };
+  }
+};

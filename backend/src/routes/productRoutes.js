@@ -5,13 +5,12 @@ import {
   getProductByIdController,
   updateProductController,
   deleteProductController,
-  searchProductController
+  searchProductsController
 } from "../controllers/productController.js";
 
 const router = express.Router();
-
+router.get("/search", searchProductsController);
 router.post("/", createProductController);
-router.get("/search", searchProductController);  // << đặt trước /:id
 router.get("/", getAllProductsController);
 router.get("/:id", getProductByIdController);
 router.put("/:id", updateProductController);

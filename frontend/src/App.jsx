@@ -5,6 +5,7 @@ import AddProduct from "./pages/AddProduct";
 import EditProduct from "./pages/EditProduct";
 import Product from "./pages/Product";
 import ProductDetail from "./pages/ProductDetail";
+import SearchPage from "./pages/SearchPage";
 import { BrowserRouter, Routes,Route } from "react-router-dom";
 
 
@@ -18,6 +19,7 @@ function App() {
         <Route path="/edit/:id" element={<EditProduct />} />
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="/products" element={<Product />} />
+        <Route path="/search" element={<SearchPage />} />
       </Routes>
     </BrowserRouter>
   );
